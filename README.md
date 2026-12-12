@@ -9,6 +9,19 @@ A Claude Code-flavored theme plugin for DeepSeek Harness: warm paper/charcoal su
 
 > 非官方粉丝主题，与 Anthropic、DeepSeek 均无关联。Claude 是 Anthropic 的商标，DeepSeek Harness 是 DeepSeek 的产品。**「假装订阅」是纯 UI 演示，不会发起支付，也不会创建真实订阅。**
 
+## 效果
+
+截图来自 desktop profile，已裁掉对话和工作区内容。
+
+<table>
+  <tr>
+    <td><img src="assets/sidebar.png" width="300" alt="侧栏品牌与假订阅卡片"></td>
+    <td><img src="assets/composer.png" width="520" alt="输入区的 Claude 提示符与模型别名"></td>
+  </tr>
+</table>
+
+<img src="assets/subscription.png" width="640" alt="假订阅三档弹窗">
+
 ## 特性
 
 - **配色**：覆盖 `--dsw-static-*` 暖色阶和一批 alias token，深色是暖炭底，浅色是暖纸底；跟随宿主当前的 light/dark 设置，不强制切换。
