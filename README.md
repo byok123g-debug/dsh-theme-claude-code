@@ -44,7 +44,7 @@ git clone https://github.com/byok123g-debug/dsh-theme-claude-code.git
 
 ## 隐私
 
-本插件只读写一个 `localStorage` key：`dsh-claude-fake-plan`（假订阅状态）。不发起网络请求，不采集遥测，不读取对话内容。
+本插件只读写一个 `localStorage` key：`dsh-claude-fake-plan`（假订阅状态）。不发起网络请求，不采集遥测，不读取或上传消息正文。
 
 ## 实现细节
 
@@ -60,7 +60,7 @@ git clone https://github.com/byok123g-debug/dsh-theme-claude-code.git
 
 ## 兼容性
 
-在 DSH 0.2.2-rc.1+ 的 web / desktop profile 上开发和测试；其他版本未逐一验证。`package.json` 的 `engines.dsh` 声明了最低版本。
+在 DSH 0.3.x 的 desktop profile 上开发和测试；`package.json` 的 `engines.dsh` 声明最低 0.2.2-rc.1，其他版本未逐一验证。
 
 ## 开发
 
