@@ -2,6 +2,7 @@
   "name": "dsh-theme-claude-code",
   "version": "1.1.0",
   "description": "Claude-flavored theme for DeepSeek Harness: daylight paper by default, one-click night mode, terracotta accent, Claude brand marks, corner-dots indicator, and a fake subscription UI.",
+  "icon": "assets/icon-app.svg",
   "author": "byok123g-debug",
   "license": "MIT",
   "repository": {
@@ -17,7 +18,7 @@
     ".": "./index.js",
     "./client": "./client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./icon": "./icon.svg",
+    "./icon": "./assets/icon-app.svg",
     "./package.json": "./package.json"
   },
   "files": [
