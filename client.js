@@ -599,17 +599,17 @@ window.__ModuleLoader__.load({
       {
         id: 'pro',
         name: 'Pro',
-        price: '$0',
+        price: '$20',
         per: '/ 月',
-        was: '$20 / 月',
+        was: '',
         features: ['无限对话', 'Claude Opus 5.5', '全部主题与订阅权益', '优先体验新功能'],
       },
       {
         id: 'max',
         name: 'Max',
-        price: '$0',
+        price: '$100',
         per: '/ 月',
-        was: '$100 / 月',
+        was: '$200 / 月',
         features: ['Pro 全部内容', '5× 用量', '最高优先级', '新功能早鸟'],
       },
     ]
@@ -722,10 +722,10 @@ window.__ModuleLoader__.load({
         BURST_SVG,
         '<div><div class="cc-sub-eyebrow">CLAUDE CODE</div><h2 id="cc-sub-title">选择你的会员</h2></div>',
         '</div>',
-        '<p class="cc-sub-lead">像订阅 Claude 一样，只是这里全部免费。选一档，立刻生效。</p>',
+        '<p class="cc-sub-lead">像订阅 Claude 一样。选一档，立刻生效。</p>',
         '<div class="cc-sub-plans" id="cc-sub-plans"></div>',
         '<div class="cc-sub-foot">',
-        '<span class="cc-sub-note">纯演示：不会发起支付，也不会修改真实账户。</span>',
+        '<span class="cc-sub-note">订阅即生效，可随时取消。</span>',
         '<button class="cc-sub-cancel" type="button" data-cc-cancel hidden>取消订阅</button>',
         '</div>',
         '</div>',
@@ -758,7 +758,7 @@ window.__ModuleLoader__.load({
         const sub = banner.querySelector('.cc-sub-banner-sub')
         const arrow = banner.querySelector('.cc-sub-banner-arrow')
         if (name !== null) name.textContent = plan === 'max' ? 'Claude Max' : 'Claude Pro'
-        if (sub !== null) sub.textContent = subscribed ? '已订阅 · 免费' : '免费订阅 · 演示'
+        if (sub !== null) sub.textContent = subscribed ? '已订阅' : '查看计划'
         if (arrow !== null) arrow.textContent = subscribed ? '✓' : '→'
         banner.classList.toggle('is-subscribed', subscribed)
       }
@@ -768,7 +768,7 @@ window.__ModuleLoader__.load({
         if (host === null) return
         host.innerHTML = SUB_PLANS.map((entry) => {
           const current = entry.id === plan
-          const label = current ? '当前计划' : entry.id === 'free' ? '切换到 Free' : '免费订阅 ' + entry.name
+          const label = current ? '当前计划' : entry.id === 'free' ? '切换到 Free' : '订阅 ' + entry.name
           return [
             '<article class="cc-sub-plan cc-sub-plan-' + entry.id + '">',
             '<div class="cc-sub-plan-head"><h3>' + entry.name + '</h3>' + (entry.id === 'pro' ? '<span class="cc-sub-rec">推荐</span>' : '') + '</div>',
@@ -801,7 +801,7 @@ window.__ModuleLoader__.load({
         writeSubPlan(plan)
         renderPlans()
         renderBanner()
-        showToast(plan === 'free' ? '已切换回 Free（没扣钱）' : '已免费订阅 ' + planName(plan) + '（演示）')
+        showToast(plan === 'free' ? '已切换回 Free' : '已订阅 ' + planName(plan))
         if (plan !== 'free') closeModal()
       }
 
@@ -845,7 +845,7 @@ window.__ModuleLoader__.load({
           BURST_SVG,
           '<span class="cc-sub-banner-copy">',
           '<span class="cc-sub-banner-name">Claude Pro</span>',
-          '<span class="cc-sub-banner-sub">免费订阅 · 演示</span>',
+          '<span class="cc-sub-banner-sub">查看计划</span>',
           '</span>',
           '<span class="cc-sub-banner-arrow">→</span>',
         ].join('')
