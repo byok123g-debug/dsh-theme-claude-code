@@ -7,6 +7,8 @@
 
 A Claude-flavored theme plugin for DeepSeek Harness: daylight paper by default, one-click night mode, terracotta accent, Claude brand marks, corner-dots running indicator, and a clearly-labeled fake subscription UI.
 
+> **新版：三态皮肤 + 设置页切换** — 见 [dsh-theme-duo](https://github.com/byok123g-debug/dsh-theme-duo)（Claude Code / Codex / DeepSeek Harness 原生）。
+
 > 非官方粉丝主题，与 Anthropic、DeepSeek 均无关联。Claude 是 Anthropic 的商标，DeepSeek Harness 是 DeepSeek 的产品。**「假装订阅」是纯 UI 演示，不会发起支付，也不会创建真实订阅。**
 
 ## 效果
