@@ -330,7 +330,44 @@ window.__ModuleLoader__.load({
       sync()
       const observer = new MutationObserver(sync)
       observer.observe(document.head, { childList: true, subtree: true, characterData: true })
-      return () => observer.disconnect()
+      const timer = setInterval(sync, 800)
+      window.addEventListener('focus', sync)
+      return () => {
+        observer.disconnect()
+        clearInterval(timer)
+        window.removeEventListener('focus', sync)
+      }
+    }
+
+    /* The hero still ships DeepSeek's slogan and beta badge; swap the two text
+       nodes for Claude's name and its "research preview" wording. */
+    function installHeroCopy() {
+      const swap = () => {
+        for (const el of document.querySelectorAll('h1, h2, div, span, p')) {
+          if (el.children.length !== 0) continue
+          if ((el.textContent || '').trim() !== '探索未至之境') continue
+          el.textContent = 'Claude Code'
+          let p = el.parentElement
+          for (let i = 0; i < 5 && p !== null; i += 1, p = p.parentElement) {
+            const badge = Array.from(p.querySelectorAll('span, div')).find(
+              (x) => x.children.length === 0 && (x.textContent || '').trim() === '预览版',
+            )
+            if (badge !== undefined) {
+              badge.textContent = '研究预览'
+              break
+            }
+          }
+        }
+      }
+      swap()
+      let timer = 0
+      const sync = () => {
+        if (timer !== 0) return
+        timer = setTimeout(() => { timer = 0; swap() }, 80)
+      }
+      const observer = new MutationObserver(sync)
+      observer.observe(document.body, { childList: true, subtree: true })
+      return () => { observer.disconnect(); clearTimeout(timer) }
     }
 
     /* Display-only Claude aliases: the real provider/model stays untouched, so
@@ -974,6 +1011,7 @@ window.__ModuleLoader__.load({
       ctx.effect(() => installModelAlias(), 'claude-code-theme: model alias')
       ctx.effect(() => installStyle(STYLE_ID + '-sidebar', SIDEBAR_CSS), 'claude-code-theme: sidebar')
       ctx.effect(() => installTitle(), 'claude-code-theme: window title')
+    ctx.effect(() => installHeroCopy(), 'claude-code-theme: hero copy')
       ctx.effect(() => installAppearance(), 'claude-code-theme: appearance')
       ctx.effect(() => installDots(), 'claude-code-theme: corner dots')
       ctx.effect(() => installSubscription(), 'claude-code-theme: fake subscription')
