@@ -127,8 +127,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-mask-drop': 'rgba(255, 255, 255, 0.72)',
       '--dsw-alias-bg-skeleton': 'rgba(74, 57, 34, 0.045)',
       '--dsw-alias-bg-document-selection': 'color-mix(in srgb, #D97757 35%, transparent)',
-      '--dsw-menu-surface-fill': 'rgba(255, 255, 255, 0.85)',
-      '--dsw-alias-menu-group-header-fill': 'rgba(250, 249, 247, 0.94)',
+
       '--dsw-alias-trajectory-accent': '#C6603B',
       '--dsw-alias-label-primary-bluish': '#2E2418',
       '--dsw-alias-label-deep-diving': '#93482A',
@@ -171,8 +170,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-mask-drop': 'rgba(40, 34, 26, 0.72)',
       '--dsw-alias-bg-skeleton': 'rgba(250, 236, 210, 0.07)',
       '--dsw-alias-bg-document-selection': 'color-mix(in srgb, #D97757 35%, transparent)',
-      '--dsw-menu-surface-fill': 'rgba(44, 38, 29, 0.64)',
-      '--dsw-alias-menu-group-header-fill': 'rgba(44, 38, 29, 0.94)',
+
       '--dsw-alias-trajectory-accent': '#E59A74',
       '--dsw-alias-label-primary-bluish': '#F8F0DF',
       '--dsw-alias-label-deep-diving': '#E59A74',
