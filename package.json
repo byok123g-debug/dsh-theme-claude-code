@@ -1,7 +1,7 @@
 {
   "name": "dsh-theme-claude-code",
-  "version": "1.0.0",
-  "description": "Claude Code flavored theme for DeepSeek Harness: warm paper and charcoal surfaces, terracotta accent, monospace typography, Claude brand marks, corner-dots indicator, and a fake subscription UI.",
+  "version": "1.1.0",
+  "description": "Claude-flavored theme for DeepSeek Harness: daylight paper by default, one-click night mode, terracotta accent, Claude brand marks, corner-dots indicator, and a fake subscription UI.",
   "author": "byok123g-debug",
   "license": "MIT",
   "repository": {

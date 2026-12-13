@@ -100,6 +100,19 @@ window.__ModuleLoader__.load({
       '--dsw-static-blue-950': '#16242F',
     }
 
+    /* Flatten the warm cream ramp to the neutral paper scale of the
+       Claude desktop app; keep the terracotta accents untouched. */
+    const flatten = (hex) => {
+      const n = parseInt(hex.slice(1), 16)
+      const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
+      const y = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b)
+      const lift = (v) => Math.max(0, Math.min(255, v))
+      return '#' + [lift(y + 3), lift(y + 2), lift(y)].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()
+    }
+    for (const key of Object.keys(STATIC)) {
+      if (key.includes('neutral')) STATIC[key] = flatten(STATIC[key])
+    }
+
     const LIGHT = {
       '--dsw-alias-border-l1': 'rgba(74, 57, 34, 0.07)',
       '--dsw-alias-border-l2-darkmode-thin': 'rgba(74, 57, 34, 0.10)',
@@ -111,11 +124,11 @@ window.__ModuleLoader__.load({
       '--dsw-alias-interactive-bg-active': 'rgba(74, 57, 34, 0.10)',
       '--dsw-alias-interactive-bg-hover-accent': 'rgba(217, 119, 87, 0.10)',
       '--dsw-alias-interactive-bg-hover-danger': 'rgba(184, 78, 56, 0.07)',
-      '--dsw-alias-bg-mask-drop': 'rgba(255, 249, 236, 0.72)',
+      '--dsw-alias-bg-mask-drop': 'rgba(255, 255, 255, 0.72)',
       '--dsw-alias-bg-skeleton': 'rgba(74, 57, 34, 0.045)',
       '--dsw-alias-bg-document-selection': 'color-mix(in srgb, #D97757 35%, transparent)',
-      '--dsw-menu-surface-fill': 'rgba(255, 250, 239, 0.72)',
-      '--dsw-alias-menu-group-header-fill': 'rgba(253, 248, 237, 0.94)',
+      '--dsw-menu-surface-fill': 'rgba(255, 255, 255, 0.85)',
+      '--dsw-alias-menu-group-header-fill': 'rgba(250, 249, 247, 0.94)',
       '--dsw-alias-trajectory-accent': '#C6603B',
       '--dsw-alias-label-primary-bluish': '#2E2418',
       '--dsw-alias-label-deep-diving': '#93482A',
@@ -190,7 +203,7 @@ window.__ModuleLoader__.load({
 
     const FONT_CSS = [
       'html body {',
-      "  --dsw-font-family: 'Cascadia Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Microsoft YaHei UI', 'PingFang SC', monospace;",
+      "  --dsw-font-family: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;",
       "  --ds-font-family-code: 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Microsoft YaHei UI', monospace;",
       "  --dsw-font-family-brand: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Songti SC', serif;",
       '  --dsw-radius-xs: 3px;',
@@ -899,6 +912,63 @@ window.__ModuleLoader__.load({
       return () => tag.remove()
     }
 
+    const APPEARANCE_KEY = 'dsh-cc-appearance'
+
+    function readAppearance() {
+      try {
+        const value = localStorage.getItem(APPEARANCE_KEY)
+        if (value === 'dark' || value === 'light') return value
+      } catch {}
+      return 'light'
+    }
+
+    function applyAppearance(mode) {
+      if (document.body === null) return
+      if (mode === 'dark') {
+        if (!document.body.hasAttribute('data-ds-dark-theme')) document.body.setAttribute('data-ds-dark-theme', '')
+      } else if (document.body.hasAttribute('data-ds-dark-theme')) {
+        document.body.removeAttribute('data-ds-dark-theme')
+      }
+      document.documentElement.style.colorScheme = mode
+    }
+
+    /* Paper by day, ink by night: a floating switch keeps the two palettes
+       one click apart instead of following the host theme silently. */
+    function installAppearance() {
+      const button = document.createElement('button')
+      button.id = 'cc-appearance-toggle'
+      button.type = 'button'
+      button.style.cssText = 'position:fixed;right:20px;bottom:44px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(31,30,28,.14);background:rgba(255,255,255,.92);color:#4A463F;font-size:17px;line-height:1;cursor:pointer;z-index:2147483000;box-shadow:0 2px 10px rgba(31,30,28,.10);transition:background .15s'
+      const sync = () => {
+        const mode = readAppearance()
+        button.textContent = mode === 'dark' ? '☀' : '☾'
+        button.title = (mode === 'dark' ? '切换到日间模式' : '切换到夜间模式') + ' (Ctrl+Shift+L)'
+        applyAppearance(mode)
+      }
+      const toggle = () => {
+        const next = readAppearance() === 'dark' ? 'light' : 'dark'
+        try { localStorage.setItem(APPEARANCE_KEY, next) } catch {}
+        sync()
+      }
+      button.addEventListener('click', toggle)
+      const onKey = (event) => {
+        if (event.ctrlKey && event.shiftKey && (event.key === 'L' || event.key === 'l')) {
+          event.preventDefault()
+          toggle()
+        }
+      }
+      document.addEventListener('keydown', onKey)
+      document.body.append(button)
+      const observer = new MutationObserver(() => applyAppearance(readAppearance()))
+      observer.observe(document.body, {attributes: true, attributeFilter: ['data-ds-dark-theme']})
+      sync()
+      return () => {
+        observer.disconnect()
+        document.removeEventListener('keydown', onKey)
+        button.remove()
+      }
+    }
+
     function apply(ctx) {
       ctx.effect(() => installStyle(STYLE_ID, FONT_CSS), 'claude-code-theme: typography')
       ctx.effect(() => installStyle(STYLE_ID + '-terminal', TERMINAL_CSS), 'claude-code-theme: terminal')
@@ -906,6 +976,7 @@ window.__ModuleLoader__.load({
       ctx.effect(() => installModelAlias(), 'claude-code-theme: model alias')
       ctx.effect(() => installStyle(STYLE_ID + '-sidebar', SIDEBAR_CSS), 'claude-code-theme: sidebar')
       ctx.effect(() => installTitle(), 'claude-code-theme: window title')
+      ctx.effect(() => installAppearance(), 'claude-code-theme: appearance')
       ctx.effect(() => installDots(), 'claude-code-theme: corner dots')
       ctx.effect(() => installSubscription(), 'claude-code-theme: fake subscription')
       registerBrand(ctx)
